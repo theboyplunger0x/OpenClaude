@@ -39,7 +39,7 @@ if (!existsSync(PROJECTS_DIR)) mkdirSync(PROJECTS_DIR, { recursive: true });
 
 if (!existsSync(SYSTEM_PROMPT_FILE)) {
   console.error(`Missing system prompt: ${SYSTEM_PROMPT_FILE}`);
-  console.error("Copy prompts/system-prompt.txt to bot/data/system-prompt.txt and edit paths.");
+  console.error("Copy prompts/system-prompt.txt to bridge/data/system-prompt.txt and edit paths.");
   process.exit(1);
 }
 
@@ -267,7 +267,7 @@ const processedMessages = new Set();
 const busyChannels = new Set();
 
 client.once("ready", async () => {
-  console.log(`Bot connected as ${client.user.tag}`);
+  console.log(`Bridge connected as ${client.user.tag}`);
   const guild = client.guilds.cache.get(GUILD_ID);
   if (guild) {
     syncChannel = await ensureSyncChannel(guild);

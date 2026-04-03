@@ -8,7 +8,7 @@ You have Claude running on multiple PCs. Work done on one machine needs to be vi
 
 ## Strategy 1: Discord Sync Log (Recommended)
 
-The bot automatically posts to `#sync-log` after every interaction:
+The bridge automatically posts to `#sync-log` after every interaction:
 
 ```
 2026-04-06 14:32:05 #my-app | 12.3s | 2847 chars

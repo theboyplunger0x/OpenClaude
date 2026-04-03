@@ -97,7 +97,7 @@ The screenshot script captures the primary monitor only. Multi-monitor setups wo
 - Mouse: `xdotool mousemove X Y && xdotool click 1`
 - Keyboard: `xdotool type "text"`
 
-The system prompt would need to be adapted for each OS, but the bot architecture stays the same.
+The system prompt would need to be adapted for each OS, but the bridge architecture stays the same.
 
 ## The Missing Piece: Full Computer Use API
 

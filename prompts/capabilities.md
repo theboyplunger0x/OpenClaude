@@ -46,7 +46,7 @@ tasklist
 powershell -File "data/take-screenshot.ps1" -OutputPath "data/screenshots/shot-1.png"
 ```
 
-The PowerShell script uses `System.Windows.Forms` and `System.Drawing` to capture the primary screen. The bot picks up `[SCREENSHOT:path]` markers in Claude's response and sends them as Discord image attachments.
+The PowerShell script uses `System.Windows.Forms` and `System.Drawing` to capture the primary screen. The bridge picks up `[SCREENSHOT:path]` markers in Claude's response and sends them as Discord image attachments.
 
 ## Mouse Control
 

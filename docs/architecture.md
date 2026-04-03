@@ -21,7 +21,7 @@ OpenClaude is a thin bridge architecture. The intelligence is Claude Code CLI. E
                      │ discord.js event
                      ▼
 ┌─────────────────────────────────────────────────────────┐
-│              DISCORD BOT (Node.js)                       │
+│              DISCORD BRIDGE (Node.js)                     │
 │                                                          │
 │  ┌─────────────┐  ┌──────────────┐  ┌───────────────┐   │
 │  │ Message      │  │ Session      │  │ Channel       │   │
@@ -61,7 +61,7 @@ OpenClaude is a thin bridge architecture. The intelligence is Claude Code CLI. E
 2. **Channels = projects** — Natural mapping of channels to project directories
 3. **File attachments** — Screenshots sent as images, no base64 hacks
 4. **Rich formatting** — Code blocks, embeds, reactions
-5. **Server-based** — One server, multiple bots, multiple machines
+5. **Server-based** — One server, multiple bridges, multiple machines
 6. **Always-on** — No session timeouts like web UIs
 
 ### Why Claude Code CLI (not the API)?
@@ -77,7 +77,7 @@ OpenClaude is a thin bridge architecture. The intelligence is Claude Code CLI. E
 
 Claude Code normally asks for permission before running commands, editing files, etc. In remote control mode, you can't approve each action interactively. `bypassPermissions` lets Claude execute freely.
 
-**This is a conscious security tradeoff.** Only run this on machines you own and control. The bot's owner-only check is the security boundary.
+**This is a conscious security tradeoff.** Only run this on machines you own and control. The bridge's owner-only check is the security boundary.
 
 ### Why PowerShell for screenshots/mouse/keyboard?
 
@@ -119,7 +119,7 @@ Each channel gets its own Claude session. `--resume session-id` continues the co
 1. Claude decides to take a screenshot
 2. Runs PowerShell script → saves PNG to data/screenshots/
 3. Includes [SCREENSHOT:path] in its text response
-4. Bot extracts the marker, reads the file
+4. Bridge extracts the marker, reads the file
 5. Sends as Discord AttachmentBuilder
 6. User sees the image in Discord
 ```
@@ -152,7 +152,26 @@ Layer 4: Arc updates (manual)
 Each Discord channel maps to a directory. Claude automatically creates channels when new folders appear in the projects directory.
 
 ### Multiple Machines
-Run a bot on each machine in the same Discord server. Use channel naming to distinguish machines (e.g., `#pc-a-project`, `#pc-b-project`). All activity logs go to `#sync-log`.
+Run a bridge on each machine in the same Discord server. Use channel naming to distinguish machines (e.g., `#pc-a-project`, `#pc-b-project`). All activity logs go to `#sync-log`.
 
 ### Multiple Users
-The bot only responds to `DISCORD_OWNER_ID`. For team use, you'd need to extend the owner check to a list of allowed user IDs.
+The bridge only responds to `DISCORD_OWNER_ID`. For team use, you'd need to extend the owner check to a list of allowed user IDs.
+
+## Future: Agent SDK Architecture (v2)
+
+The current bridge spawns Claude Code CLI as a child process. The [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) enables a more powerful pattern:
+
+```
+Discord Message
+    → Discord Bridge (Python)
+        → ClaudeSDKClient (in-process)
+            → Custom MCP Tools (take_screenshot, move_mouse, click, type_text)
+            → PreToolUse Hooks (block dangerous operations)
+            → Subagents (specialized for different tasks)
+```
+
+Key differences:
+- **Custom tools** — Screenshot/mouse/keyboard as native MCP tools instead of PowerShell strings in a system prompt
+- **Hooks** — Intercept and validate tool calls before execution (security guardrails)
+- **Session forking** — Spawn subagents for parallel tasks
+- **In-process** — No child process overhead, direct Python API

@@ -1,4 +1,4 @@
-# Discord Bot Setup — Step by Step
+# Discord Bridge Setup — Step by Step
 
 ## 1. Create a Discord Server
 
@@ -18,7 +18,7 @@ If you don't have one already:
 - **Server (Guild) ID:** Right-click the server icon > Copy Server ID
 - **Your User ID:** Right-click your name in the member list > Copy User ID
 
-## 4. Create a Discord Bot
+## 4. Create a Discord Bot (platform requirement)
 
 1. Go to [discord.com/developers/applications](https://discord.com/developers/applications)
 2. Click **New Application**, name it (e.g., "OpenClaude")
@@ -29,7 +29,7 @@ If you don't have one already:
    - **Server Members Intent**
    - **Presence Intent**
 
-## 5. Invite the Bot to Your Server
+## 5. Invite It to Your Server
 
 1. Go to **OAuth2 > URL Generator**
 2. Under **Scopes**, check: `bot`
@@ -42,10 +42,10 @@ If you don't have one already:
 4. Copy the generated URL and open it in your browser
 5. Select your server and authorize
 
-## 6. Configure the Bot
+## 6. Configure the Bridge
 
 ```bash
-cd OpenClaude/bot
+cd OpenClaude/bridge
 cp ../.env.example .env
 ```
 
@@ -65,8 +65,8 @@ cp ../prompts/system-prompt.txt data/system-prompt.txt
 
 Edit `data/system-prompt.txt` — replace the `{{placeholders}}` with your actual paths:
 - `{{PROJECTS_DIR}}` → where your projects live (e.g., `C:\Users\You\Desktop\projects`)
-- `{{DATA_DIR}}` → the bot's data directory (e.g., `C:\path\to\OpenClaude\bot\data`)
-- `{{SCREENSHOTS_DIR}}` → screenshots directory (e.g., `C:\path\to\OpenClaude\bot\data\screenshots`)
+- `{{DATA_DIR}}` → the bridge's data directory (e.g., `C:\path\to\OpenClaude\bridge\data`)
+- `{{SCREENSHOTS_DIR}}` → screenshots directory (e.g., `C:\path\to\OpenClaude\bridge\data\screenshots`)
 
 ## 8. Install and Run
 
@@ -77,7 +77,7 @@ npm start
 
 You should see:
 ```
-Bot connected as OpenClaude#1234
+Bridge connected as OpenClaude#1234
 #sync-log channel ready.
 ```
 
@@ -100,10 +100,10 @@ Claude will capture the screen and send it as a Discord image.
 
 ## Troubleshooting
 
-### Bot doesn't respond
+### Bridge doesn't respond
 - Check that `DISCORD_OWNER_ID` matches your actual Discord user ID
 - Check that `DISCORD_GUILD_ID` matches your server ID
-- Make sure the bot has Message Content Intent enabled
+- Make sure the bot token has Message Content Intent enabled
 - Check the console for error messages
 
 ### "Missing system prompt" error

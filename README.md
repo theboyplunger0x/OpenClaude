@@ -34,7 +34,7 @@ You (phone/laptop)
 Discord (any device)
     |
     v
-Discord Bot (Node.js on target PC)
+Discord Bridge (Node.js on target PC)
     |
     v
 Claude Code CLI (--permission-mode bypassPermissions)
@@ -43,7 +43,7 @@ Claude Code CLI (--permission-mode bypassPermissions)
 Target PC (full control: files, shell, mouse, keyboard, screen)
 ```
 
-**The key insight:** Claude Code CLI can run in non-interactive mode (`claude -p`), accepting prompts via stdin and returning structured JSON output. The Discord bot is just a thin bridge that passes your messages to Claude and sends back the responses. Claude does all the heavy lifting.
+**The key insight:** Claude Code CLI can run in non-interactive mode (`claude -p`), accepting prompts via stdin and returning structured JSON output. The Discord bridge is just a thin passthrough that forwards your messages to Claude and sends back the responses. Claude does all the heavy lifting.
 
 ---
 
@@ -55,20 +55,20 @@ Target PC (full control: files, shell, mouse, keyboard, screen)
 - [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code) installed and authenticated
 - A Discord account and a server you own
 
-### 1. Create a Discord Bot
+### 1. Create a Discord Bot (platform requirement)
 
 1. Go to [Discord Developer Portal](https://discord.com/developers/applications)
 2. Create a new application
 3. Go to **Bot** tab, click **Reset Token**, copy it
 4. Enable these **Privileged Gateway Intents**: Message Content, Server Members, Presence
 5. Go to **OAuth2 > URL Generator**, select `bot` scope with permissions: Send Messages, Read Message History, Attach Files, Manage Channels
-6. Open the generated URL to invite the bot to your server
+6. Open the generated URL to invite it to your server
 
 ### 2. Clone and Configure
 
 ```bash
 git clone https://github.com/theboyplunger0x/OpenClaude.git
-cd OpenClaude/bot
+cd OpenClaude/bridge
 npm install
 cp ../.env.example .env
 ```
@@ -84,7 +84,7 @@ DISCORD_OWNER_ID=your_discord_user_id
 
 ### 3. Set Up the System Prompt
 
-Copy the system prompt to the bot's data directory:
+Copy the system prompt to the bridge's data directory:
 
 ```bash
 mkdir -p data
@@ -116,7 +116,7 @@ start-admin.bat
 
 ### Discord Channel = Project
 
-Each text channel in your Discord server maps to a project directory on the target machine. The bot auto-creates channels when new folders appear.
+Each text channel in your Discord server maps to a project directory on the target machine. The bridge auto-creates channels when new folders appear.
 
 ```
 #general        → C:\Users\you\Desktop\projects\        (root)
@@ -251,9 +251,9 @@ See [arc/template.md](arc/template.md) for the template.
 
 OpenClaude supports controlling multiple PCs from a single Discord server.
 
-### Strategy 1: One Bot Per PC
+### Strategy 1: One Bridge Per PC
 
-Run the Discord bot on each machine with different channels mapped to each:
+Run the Discord bridge on each machine with different channels mapped to each:
 - Machine A channels: `#pc-a-general`, `#pc-a-project`
 - Machine B channels: `#pc-b-general`, `#pc-b-project`
 
@@ -283,7 +283,7 @@ See [sync/README.md](sync/README.md) for detailed sync strategies.
 | | OpenClaude | OpenClaw |
 |---|---|---|
 | **Cost** | Your Claude Code subscription (no extra tokens) | API tokens (pay per use) |
-| **Setup** | Clone repo, add Discord bot | Docker + API keys |
+| **Setup** | Clone repo, configure Discord bridge | Docker + API keys |
 | **Interface** | Discord (mobile, desktop, web) | Web UI |
 | **Sessions** | Persistent per channel | Per-session |
 | **Memory** | Built-in context system | None |
@@ -302,8 +302,8 @@ OpenClaude/
 ├── README.md                     # You are here
 ├── .env.example                  # Environment variables template
 │
-├── bot/                          # Discord bot bridge
-│   ├── index.js                  # Main bot — thin bridge between Discord and Claude CLI
+├── bridge/                       # Discord bridge
+│   ├── index.js                  # Main bridge — thin passthrough between Discord and Claude CLI
 │   ├── package.json
 │   ├── start-admin.bat           # Launch as admin (Windows)
 │   └── start-admin.ps1
@@ -335,7 +335,7 @@ OpenClaude/
 │
 └── docs/                         # Detailed documentation
     ├── architecture.md           # Full system architecture
-    ├── discord-setup.md          # Step-by-step Discord bot setup
+    ├── discord-setup.md          # Step-by-step Discord bridge setup
     ├── computer-use.md           # PC control capabilities deep dive
     └── memory-system.md          # Memory & context management guide
 ```
@@ -344,11 +344,34 @@ OpenClaude/
 
 ## Security Considerations
 
-- **Owner-only access:** The bot only responds to your Discord user ID
+- **Owner-only access:** The bridge only responds to your Discord user ID
 - **No credentials in code:** Everything goes through `.env`
-- **Bypass mode:** The bot runs Claude with `--permission-mode bypassPermissions` — this gives Claude full control. Only run this on machines you own and control
+- **Bypass mode:** The bridge runs Claude with `--permission-mode bypassPermissions` — this gives Claude full control. Only run this on machines you own and control
 - **Discord server:** Keep your server private or restricted. Anyone with access to your channels could potentially see Claude's responses
 - **Screenshots:** May capture sensitive information on screen. Screenshots are sent via Discord (encrypted in transit)
+
+---
+
+## V2 Roadmap: Agent SDK
+
+The current bridge is intentionally simple — ~250 lines of JS, zero complexity, anyone can understand it. But if you want more control, [Claude Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) opens up a more powerful architecture:
+
+| Feature | Current (v1) | Agent SDK (v2) |
+|---|---|---|
+| **Language** | Node.js | Python |
+| **Claude integration** | CLI spawn (`claude -p`) | Programmatic API (`ClaudeSDKClient`) |
+| **PC control** | PowerShell commands in system prompt | Native custom tools (`@tool` decorator) |
+| **Security** | `bypassPermissions` (all or nothing) | Hooks + guardrails (intercept before execution) |
+| **Sessions** | Manual JSON file | Managed by SDK |
+| **Multi-agent** | Single Claude instance | Subagents + session forking |
+
+**What v2 would look like:**
+- Screenshots, mouse, keyboard as proper MCP tools (not PowerShell strings in a prompt)
+- `PreToolUse` hooks to block dangerous operations before they execute
+- Specialized sub-agents (one for code, one for computer use, one for file management)
+- Proper session state without manual JSON tracking
+
+The v1 bridge works and is accessible. The Agent SDK path is for when you want production-grade control.
 
 ---
 

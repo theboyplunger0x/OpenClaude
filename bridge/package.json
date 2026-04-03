@@ -1,5 +1,5 @@
 {
-  "name": "openclaude-bot",
+  "name": "openclaude-bridge",
   "version": "1.0.0",
   "description": "Discord bridge for Claude Code remote PC control",
   "main": "index.js",
