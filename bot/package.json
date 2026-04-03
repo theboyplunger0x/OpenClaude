@@ -1,0 +1,17 @@
+{
+  "name": "openclaude-bot",
+  "version": "1.0.0",
+  "description": "Discord bridge for Claude Code remote PC control",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": ["claude", "discord", "remote-control", "computer-use"],
+  "license": "MIT",
+  "dependencies": {
+    "discord.js": "^14.26.2",
+    "dotenv": "^17.4.1"
+  }
+}

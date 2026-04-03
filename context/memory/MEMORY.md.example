@@ -1,0 +1,9 @@
+# Memory Index
+
+This file is always loaded into Claude's context. Each entry points to a detailed memory file.
+Keep it under 200 lines. One line per entry, under 150 characters.
+
+- [User Profile](user_profile.md) — role, preferences, communication style
+- [Feedback: Testing](feedback_testing.md) — integration tests must hit real DB, not mocks
+- [Project: Auth Rewrite](project_auth.md) — driven by legal/compliance, not tech debt
+- [Reference: Bug Tracker](reference_bugs.md) — pipeline bugs tracked in Linear project "INGEST"

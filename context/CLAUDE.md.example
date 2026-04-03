@@ -1,0 +1,57 @@
+# Global Config — ~/.claude/CLAUDE.md
+
+# This file is loaded automatically every time Claude Code starts.
+# Customize it with your identity, preferences, and rules.
+# Place it at: ~/.claude/CLAUDE.md
+
+---
+
+## Who I Am
+- [Your name / handle]
+- [Your role: developer, designer, founder, student, etc.]
+- [Language preference: English, Spanish, etc.]
+- [Communication style: direct, detailed, casual, etc.]
+
+## Preferences
+- Don't summarize what you just did — I read the diff
+- Short responses, to the point
+- [Add your own preferences here]
+
+## Philosophy
+- Start simple, enrich — never start complex and simplify
+- Immutability: create new objects, never mutate
+- Small files (200-400 lines, 800 max)
+- Small functions (<50 lines)
+- No console.log in production
+- No hardcoded secrets — always env vars
+- Validate inputs at system boundaries
+- Handle errors explicitly, never swallow them
+
+## Git
+- Commit format: `<type>: <description>` (feat, fix, refactor, docs, test, chore, perf, ci)
+- Descriptive commits, not "fix stuff"
+- Never force push without explicit permission
+- Group related changes in one commit/PR
+
+## Code Review — NON-NEGOTIABLE
+Before every `git push` or deploy:
+1. Run a review of the diff (bugs, security, performance, breaking changes)
+2. Fix critical issues before pushing
+3. Show me a summary of findings
+
+## Deploy Safety
+- ALWAYS use absolute paths for deploy commands
+- Build/type-check before deploying
+- Never deploy without review
+
+## Multi-AI Strategy
+- Only Claude Code writes code and deploys
+- ChatGPT/Grok: brainstorm, product thinking — NEVER deploy access
+- Never let an autonomous agent deploy unsupervised
+- Use branches for experiments
+
+## The Arc (Optional)
+- Each new session reads the latest Arc update for context
+- If something valuable comes up in a session, it gets added to the Arc
+- Repo: [your-arc-repo-url] (private)
+- Updates: update_1.md, update_2.md, etc.
