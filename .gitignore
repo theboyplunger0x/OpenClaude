@@ -1,8 +1,6 @@
 node_modules/
 .env
-data/sessions.json
-data/screenshots/
-data/take-screenshot.ps1
+data/
 *.log
 .DS_Store
 Thumbs.db

@@ -127,7 +127,7 @@ start "" "notepad.exe"
 start "" "C:\Program Files\app\app.exe"
 
 # Open folder in Explorer
-start "" "C:\Users\Usuario\Desktop"
+start "" "C:\Users\You\Desktop"
 ```
 
 ## Process Management

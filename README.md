@@ -1,10 +1,10 @@
 # OpenClaude
 
-**Full computer control with your Claude subscription. No API tokens. No extra costs.**
+**Full computer control with your Claude Code subscription. No API tokens. No extra spending.**
 
 OpenClaude turns any PC into a remotely controlled machine using Claude Code CLI + Discord as the interface. You talk to Claude from your phone or another computer, and it executes everything — files, commands, screenshots, mouse, keyboard — on the target machine.
 
-Think of it as [OpenClaw](https://github.com/openai/openClaw) but for Claude. Except you don't need to spend money on API tokens. Your existing Claude Code subscription is all you need.
+Think of it as [OpenClaw](https://github.com/openclaw/openclaw) but for Claude. You don't need to pay for API tokens on top of your subscription — your existing Claude Code plan is all you need.
 
 ---
 
@@ -282,7 +282,7 @@ See [sync/README.md](sync/README.md) for detailed sync strategies.
 
 | | OpenClaude | OpenClaw |
 |---|---|---|
-| **Cost** | Your Claude subscription ($20/mo) | API tokens (pay per use) |
+| **Cost** | Your Claude Code subscription (no extra tokens) | API tokens (pay per use) |
 | **Setup** | Clone repo, add Discord bot | Docker + API keys |
 | **Interface** | Discord (mobile, desktop, web) | Web UI |
 | **Sessions** | Persistent per channel | Per-session |
@@ -291,7 +291,7 @@ See [sync/README.md](sync/README.md) for detailed sync strategies.
 | **Computer Use** | Screenshots + mouse/keyboard via PowerShell | Native computer use API |
 | **AI Model** | Claude (latest, via CLI) | GPT-4o / GPT-4.1 |
 
-**The bottom line:** OpenClaw is more polished for screen-based automation. OpenClaude is more powerful for developers who want full PC control with persistent context, and it costs nothing beyond your existing subscription.
+**The bottom line:** OpenClaw is more polished for screen-based automation. OpenClaude is more powerful for developers who want full PC control with persistent context, and requires no additional spending beyond your existing Claude Code subscription.
 
 ---
 
